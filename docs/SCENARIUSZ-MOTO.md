@@ -54,6 +54,7 @@ Status: opis właściciela zebrany w kroki + wnioski techniczne. Nic nie jest zb
 
 ## Otwarte pytania
 
-- Czy domena `tpktw.com` jest już na wspólnym koncie Cloudflare.
+- Domena `tpktw.com` należy do właściciela (potwierdzone 2026-11-29), ale wspólny token
+  Cloudflare jej nie widzi — trzeba ją dodać do konta albo nadać tokenowi dostęp.
 - Czy bot ma być nowy, czy rozszerzeniem istniejącego bota na Telegramie.
 - Które kable kupujemy na start (ELM327/STN, KKL).
