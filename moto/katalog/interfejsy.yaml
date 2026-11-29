@@ -1,0 +1,331 @@
+- id: sae-j1962
+  nazwa: Złącze SAE J1962 (16 pinów)
+  norma: SAE J1962 / ISO 15031-3
+  warstwa: zlacze
+  lata-typowe: Od lat 90.
+  predkosci: []
+  piny-j1962:
+  - 2
+  - 4
+  - 5
+  - 6
+  - 7
+  - 10
+  - 14
+  - 15
+  - 16
+  opis: Standardowe złącze diagnostyczne samochodów z OBD-II i EOBD.
+  tryb-zdalny: adapter-inteligentny
+  tryb-zdalny-uzasadnienie: Dla ogólnego OBD interpreter przy złączu obsługuje czasy protokołu, więc serwer
+    może użyć tunelu TCP portu szeregowego.
+  plik: interfejsy/sae-j1962.md
+- id: obd2-eobd
+  nazwa: Ogólne OBD-II i EOBD
+  norma: SAE J1979 / ISO 15031-5 (klasyczne usługi)
+  warstwa: aplikacja
+  lata-typowe: Od lat 90.
+  predkosci: []
+  opis: Standardowe usługi diagnostyczne związane z emisjami, m.in. DTC, dane bieżące i freeze frame.
+  tryb-zdalny: adapter-inteligentny
+  tryb-zdalny-uzasadnienie: Interpreter lokalnie prowadzi transmisję pojazdową, a serwer wysyła kompletne
+    polecenia i odbiera odpowiedzi.
+  plik: interfejsy/obd2-eobd.md
+- id: iso-9141-2
+  nazwa: ISO 9141-2 (K-line)
+  norma: ISO 9141-2
+  warstwa: transport
+  lata-typowe: Lata 90. i 2000.
+  predkosci:
+  - 10,4 kbit/s
+  - 5 baud (inicjalizacja)
+  piny-j1962:
+  - 7
+  - 15
+  opis: Starszy protokół OBD na K-line spotykany w samochodach europejskich i azjatyckich.
+  tryb-zdalny: adapter-inteligentny
+  tryb-zdalny-uzasadnienie: ELM327 lub STN wykonuje wolną inicjalizację i pilnuje czasów wymiany przy
+    pojeździe.
+  plik: interfejsy/iso-9141-2.md
+- id: iso-14230-kwp2000
+  nazwa: ISO 14230 KWP2000 (K-line)
+  norma: ISO 14230-1/-2/-3/-4
+  warstwa: transport
+  lata-typowe: Przełom lat 90. i 2000.
+  predkosci:
+  - 10,4 kbit/s (typowe EOBD)
+  - 5 baud (wolna inicjalizacja)
+  piny-j1962:
+  - 7
+  - 15
+  opis: Rodzina Keyword Protocol 2000 obejmuje warstwę elektryczną, wymianę i usługi, w tym profil ISO
+    14230-4 dla OBD.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Przy surowym kablu KKL brama musi lokalnie generować przebieg inicjalizacji
+    i pilnować przerw między wiadomościami.
+  plik: interfejsy/iso-14230-kwp2000.md
+- id: sae-j1850-pwm
+  nazwa: SAE J1850 PWM
+  norma: SAE J1850
+  warstwa: fizyczna
+  lata-typowe: Lata 90. do końca lat 2000. w części aut USA
+  predkosci:
+  - 41,6 kbit/s
+  piny-j1962:
+  - 2
+  - 10
+  opis: Dwuliniowy wariant J1850 spotykany w starszych pojazdach Forda, głównie na rynku północnoamerykańskim.
+  tryb-zdalny: adapter-inteligentny
+  tryb-zdalny-uzasadnienie: Adapter z transceiverem PWM utrzymuje czasy impulsów i obsługuje ramkę lokalnie.
+  plik: interfejsy/sae-j1850-pwm.md
+- id: sae-j1850-vpw
+  nazwa: SAE J1850 VPW
+  norma: SAE J1850
+  warstwa: fizyczna
+  lata-typowe: Lata 90. do końca lat 2000. w części aut USA
+  predkosci:
+  - 10,4 kbit/s
+  piny-j1962:
+  - 2
+  opis: Jednoprzewodowy wariant J1850 spotykany w starszych północnoamerykańskich autach GM.
+  tryb-zdalny: adapter-inteligentny
+  tryb-zdalny-uzasadnienie: Adapter z transceiverem VPW koduje czasy impulsów i obsługuje ramkę lokalnie.
+  plik: interfejsy/sae-j1850-vpw.md
+- id: iso-15765-4
+  nazwa: ISO 15765-4 (OBD na CAN)
+  norma: ISO 15765-4 / ISO 11898-2
+  warstwa: transport
+  lata-typowe: Od połowy lat 2000.
+  predkosci:
+  - 250 kbit/s
+  - 500 kbit/s
+  piny-j1962:
+  - 6
+  - 14
+  opis: Profil diagnostyki emisji na CAN z identyfikatorami 11 lub 29 bitów i transportem ISO-TP.
+  tryb-zdalny: can-surowy
+  tryb-zdalny-uzasadnienie: Przy surowym adapterze brama obsługuje ISO-TP i sterowanie przepływem bez
+    udziału odległego serwera.
+  plik: interfejsy/iso-15765-4.md
+- id: iso-15765-2
+  nazwa: ISO-TP
+  norma: ISO 15765-2
+  warstwa: transport
+  lata-typowe: Od lat 2000.
+  predkosci: []
+  opis: Transport wieloramkowych komunikatów na CAN, stosowany m.in. w OBD na CAN i UDS.
+  tryb-zdalny: can-surowy
+  tryb-zdalny-uzasadnienie: Segmentacja, składanie i Flow Control działają lokalnie na bramie, która przekazuje
+    całe komunikaty.
+  plik: interfejsy/iso-15765-2.md
+- id: iso-14229-uds
+  nazwa: UDS
+  norma: ISO 14229
+  warstwa: aplikacja
+  lata-typowe: Od końca lat 2000., zależnie od platformy
+  predkosci: []
+  opis: Usługi diagnostyczne sterowników, zwykle przez ISO-TP na CAN albo DoIP, np. odczyt DTC i identyfikatorów
+    danych.
+  tryb-zdalny: can-surowy
+  tryb-zdalny-uzasadnienie: Dla typowego UDS na surowym CAN brama obsługuje transport ISO-TP, a serwer
+    wymienia kompletne komunikaty UDS.
+  plik: interfejsy/iso-14229-uds.md
+- id: iso-13400-doip
+  nazwa: DoIP
+  norma: ISO 13400
+  warstwa: transport
+  lata-typowe: Od lat 2010., zależnie od platformy
+  predkosci:
+  - 100 Mbit/s (typowy zewnętrzny Ethernet)
+  opis: Transport diagnostyczny sieci IP, m.in. dla UDS. Na przyłączu OBD wariant Ethernet podlega ISO
+    13400-4; wyprowadzenia zależą od połączenia.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Brama prowadzi lokalne wykrywanie, aktywację i utrzymanie sesji DoIP, a serwer
+    przekazuje żądania diagnostyczne przez tunel.
+  plik: interfejsy/iso-13400-doip.md
+- id: kwp1281
+  nazwa: VAG KWP1281
+  norma: Protokół producenta VAG (KW1281)
+  warstwa: aplikacja
+  lata-typowe: Lata 90. i wczesne 2000.
+  predkosci:
+  - Zależnie od ECU
+  - 5 baud (inicjalizacja)
+  piny-j1962:
+  - 7
+  opis: Starsza diagnostyka wybranych modułów grupy VAG na K-line, również w samochodach z VAG 2x2.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Inicjalizacja 5 baud i potwierdzenia bajtów muszą być obsłużone przy kablu,
+    bo jitter tunelu może przekroczyć okno odpowiedzi.
+  plik: interfejsy/kwp1281.md
+- id: lin
+  nazwa: LIN
+  norma: ISO 17987
+  warstwa: fizyczna
+  lata-typowe: Od lat 2000.
+  predkosci:
+  - do 20 kbit/s
+  opis: Lokalna magistrala nadwozia stosowana m.in. dla lusterek, czujników i siłowników klimatyzacji.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Wymiana na bezpośrednio podłączonym LIN zależy od lokalnego harmonogramu ramek
+    i powinna działać przy adapterze.
+  plik: interfejsy/lin.md
+- id: flexray
+  nazwa: FlexRay
+  norma: ISO 17458 / ISO 14229-4 (UDS na FlexRay)
+  warstwa: fizyczna
+  lata-typowe: Wybrane platformy od lat 2000.
+  predkosci:
+  - do 10 Mbit/s na kanał
+  opis: Magistrala czasu rzeczywistego spotykana m.in. w wybranych platformach podwozia; diagnostyka warsztatowa
+    często przebiega przez bramę.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Bezpośredni interfejs wymaga synchronizacji cyklu i obsługi harmonogramu przy
+    pojeździe.
+  plik: interfejsy/flexray.md
+- id: sae-j1939
+  nazwa: SAE J1939
+  norma: SAE J1939, m.in. J1939-21, J1939-73 i J1939/13
+  warstwa: aplikacja
+  lata-typowe: Od lat 90., zależnie od pojazdu
+  predkosci:
+  - 250 kbit/s
+  - 500 kbit/s
+  opis: Rodzina protokołów dla ciężarówek i maszyn, m.in. dane PGN, diagnostyka i własny transport na
+    CAN z identyfikatorami 29-bitowymi.
+  tryb-zdalny: can-surowy
+  tryb-zdalny-uzasadnienie: Brama dopasowuje prędkość CAN i prowadzi lokalnie adresowanie oraz transport
+    J1939, a serwer dostaje złożone wiadomości.
+  plik: interfejsy/sae-j1939.md
+- id: sae-j1708-j1587
+  nazwa: SAE J1708 i J1587
+  norma: SAE J1708 / SAE J1587
+  warstwa: aplikacja
+  lata-typowe: Starsze ciężarówki, zwłaszcza z lat 90. i 2000.
+  predkosci:
+  - 9,6 kbit/s
+  opis: J1708 opisuje szeregową magistralę ciężarową, a J1587 definiuje wiadomości i ich znaczenie, w
+    tym dane diagnostyczne.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Dostęp do J1708 i czasy transmisji obsługuje sprzęt lub oprogramowanie przy
+    pojeździe.
+  plik: interfejsy/sae-j1708-j1587.md
+- id: moto-iso-19689
+  nazwa: Motocykle i złącza diagnostyczne
+  norma: ISO 19689 oraz wymagania dla kategorii L (UE)
+  warstwa: zlacze
+  lata-typowe: Starsze złącza producentów i nowsze platformy Euro 5
+  predkosci: []
+  opis: W starszych i części dedykowanych zastosowań występują złącza producentów. ISO 19689 opisuje standaryzowane
+    przyłącze motocykli i motorowerów.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Na starszym motocyklu z K-line brama utrzymuje czasy sesji przy kablu, a przy
+    CAN stosuje się tryb can-surowy.
+  plik: interfejsy/moto-iso-19689.md
+- id: nissan-consult-14-pin
+  nazwa: Nissan CONSULT 14-pin
+  norma: Rozwiązanie producenta
+  warstwa: zlacze
+  lata-typowe: Epoka przed OBD-II/EOBD, zależnie od rynku
+  predkosci: []
+  opis: Wybrane starsze Nissany mogą mieć to przyłącze diagnostyczne.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: W przypadku surowego interfejsu pomiar i obsługa czasów sygnału powinny działać
+    przy kablu.
+  plik: interfejsy/nissan-consult-14-pin.md
+- id: vag-2x2
+  nazwa: VAG 2x2
+  norma: Rozwiązanie producenta
+  warstwa: zlacze
+  lata-typowe: Epoka przed OBD-II/EOBD, zależnie od rynku
+  predkosci: []
+  opis: Wybrane starsze modele VW i Audi mogą mieć to przyłącze diagnostyczne.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: W przypadku surowego interfejsu pomiar i obsługa czasów sygnału powinny działać
+    przy kablu.
+  plik: interfejsy/vag-2x2.md
+- id: bmw-20-pin
+  nazwa: BMW okrągłe 20-pin
+  norma: Rozwiązanie producenta
+  warstwa: zlacze
+  lata-typowe: Epoka przed OBD-II/EOBD, zależnie od rynku
+  predkosci: []
+  opis: Starsze BMW mogą mieć to przyłącze diagnostyczne.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: W przypadku surowego interfejsu pomiar i obsługa czasów sygnału powinny działać
+    przy kablu.
+  plik: interfejsy/bmw-20-pin.md
+- id: mercedes-38-pin
+  nazwa: Mercedes-Benz okrągłe 38-pin
+  norma: Rozwiązanie producenta
+  warstwa: zlacze
+  lata-typowe: Epoka przed OBD-II/EOBD, zależnie od rynku
+  predkosci: []
+  opis: Wybrane starsze modele Mercedes-Benz mogą mieć to przyłącze diagnostyczne.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: W przypadku surowego interfejsu pomiar i obsługa czasów sygnału powinny działać
+    przy kablu.
+  plik: interfejsy/mercedes-38-pin.md
+- id: gm-aldl
+  nazwa: GM ALDL
+  norma: Rozwiązanie producenta
+  warstwa: zlacze
+  lata-typowe: Epoka przed OBD-II/EOBD, zależnie od rynku
+  predkosci: []
+  opis: Starsze pojazdy GM, zwłaszcza północnoamerykańskie mogą mieć to przyłącze diagnostyczne.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: W przypadku surowego interfejsu pomiar i obsługa czasów sygnału powinny działać
+    przy kablu.
+  plik: interfejsy/gm-aldl.md
+- id: ford-eec-iv
+  nazwa: Ford EEC-IV (złącze autotestu)
+  norma: Rozwiązanie producenta
+  warstwa: zlacze
+  lata-typowe: Epoka przed OBD-II/EOBD, zależnie od rynku
+  predkosci: []
+  opis: Starsze pojazdy Forda z EEC-IV mogą mieć to przyłącze diagnostyczne.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: W przypadku surowego interfejsu pomiar i obsługa czasów sygnału powinny działać
+    przy kablu.
+  plik: interfejsy/ford-eec-iv.md
+- id: toyota-dlc1
+  nazwa: Toyota DLC1
+  norma: Rozwiązanie producenta
+  warstwa: zlacze
+  lata-typowe: Epoka przed OBD-II/EOBD, zależnie od rynku
+  predkosci: []
+  opis: Starsze pojazdy Toyota mogą mieć to przyłącze diagnostyczne.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: W przypadku surowego interfejsu pomiar i obsługa czasów sygnału powinny działać
+    przy kablu.
+  plik: interfejsy/toyota-dlc1.md
+- id: fiat-3-pin
+  nazwa: Fiat 3-pin
+  norma: Rozwiązanie producenta
+  warstwa: zlacze
+  lata-typowe: Epoka przed OBD-II/EOBD, zależnie od rynku
+  predkosci: []
+  opis: Wybrane starsze modele grupy Fiat mogą mieć to przyłącze diagnostyczne.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: W przypadku surowego interfejsu pomiar i obsługa czasów sygnału powinny działać
+    przy kablu.
+  plik: interfejsy/fiat-3-pin.md
+- id: sae-j1939-13
+  nazwa: Złącze SAE J1939/13 (Deutsch 9-pin)
+  norma: SAE J1939/13
+  warstwa: zlacze
+  lata-typowe: Od lat 90., zależnie od floty
+  predkosci: []
+  opis: Złącze diagnostyczne dla ciężarówek i sprzętu z magistralą J1939.
+  tryb-zdalny: can-surowy
+  tryb-zdalny-uzasadnienie: W torze J1939 lokalny SocketCAN obsługuje magistralę, a brama przekazuje złożone wiadomości po tunelu.
+  plik: interfejsy/sae-j1939-13.md
+- id: moto-zlacza-producentow
+  nazwa: Złącza producentów motocykli
+  norma: Rozwiązania producentów
+  warstwa: zlacze
+  lata-typowe: Zależnie od platformy, zwłaszcza przed epoką Euro 5
+  predkosci: []
+  opis: Własne przyłącza serwisowe motocykli, o wyprowadzeniach zależnych od platformy.
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Gdy przyłącze wyprowadza surowy tor szeregowy, brama zestawia sesję i utrzymuje jej czasy przy kablu.
+  plik: interfejsy/moto-zlacza-producentow.md

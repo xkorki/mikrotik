@@ -1,0 +1,245 @@
+# Dostep wskazuje id z interfejsy.yaml albo protokol-producenta.
+# Protokol producenta może obejmować UDS na CAN lub DoIP, KWP lub usługi własne.
+# Zapis odwracalny wymaga potwierdzonego powrotu do stanu początkowego.
+# Kasowanie DTC traktujemy jako zapis ryzykowny ze względu na utratę danych.
+- id: silnik
+  nazwa: Silnik spalinowy
+  czynnosci:
+  - id: odczyt-dtc
+    dostep: obd2-eobd
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: dane-biezace
+    dostep: obd2-eobd
+    ryzyko: tylko-odczyt
+    opis: Przykładowo obroty, temperatura płynu i korekty paliwowe w zakresie PID-ów obsługiwanych przez
+      ECU.
+  - id: freeze-frame
+    dostep: obd2-eobd
+    ryzyko: tylko-odczyt
+    opis: Warunki zapisane przy zdarzeniu związanym z emisjami.
+  - id: kasowanie-dtc
+    dostep: obd2-eobd
+    ryzyko: zapis-ryzykowny
+    opis: Może usunąć historię i dane towarzyszące; wcześniejszego stanu nie da się przywrócić.
+  - id: dane-biezace
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Dodatkowe pomiary i stany dostępne w danych producenta.
+  - id: test-elementu-wykonawczego
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Sterowane uruchomienie obsługiwanego elementu może zmienić pracę silnika.
+  - id: adaptacja-serwisowa
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Procedury uczenia po naprawie zależą od ECU.
+- id: skrzynia
+  nazwa: Skrzynia biegów i sterownik napędu
+  czynnosci:
+  - id: odczyt-dtc
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: kasowanie-dtc
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Może usunąć historię i dane towarzyszące; wcześniejszego stanu nie da się przywrócić.
+  - id: dane-biezace
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Bieg, temperatura oleju lub prędkości obrotowe w zakresie sterownika.
+  - id: freeze-frame
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Dane zdarzenia, jeśli dany sterownik je zapisuje.
+  - id: adaptacja-serwisowa
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Uczenie sterowania skrzynią zgodnie z procedurą serwisową.
+  - id: odczyt-dtc-emisyjnych
+    dostep: obd2-eobd
+    ryzyko: tylko-odczyt
+    opis: Jeżeli układ udostępnia kody związane z emisjami, część jest dostępna także w ogólnym OBD.
+- id: abs-esp
+  nazwa: ABS i ESP
+  czynnosci:
+  - id: odczyt-dtc
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: kasowanie-dtc
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Może usunąć historię i dane towarzyszące; wcześniejszego stanu nie da się przywrócić.
+  - id: dane-biezace
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Prędkości kół oraz stany czujników dynamiki jazdy.
+  - id: test-elementu-wykonawczego
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Test pompy lub modulatora zmienia stan hydrauliki hamulcowej.
+  - id: adaptacja-serwisowa
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Kalibracja czujników po naprawie zależy od platformy.
+- id: srs
+  nazwa: Poduszki i napinacze (SRS)
+  czynnosci:
+  - id: odczyt-dtc
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: kasowanie-dtc
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Może usunąć historię i dane towarzyszące; wcześniejszego stanu nie da się przywrócić.
+  - id: dane-biezace
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Statusy monitorowanych obwodów oraz czujników w zakresie przewidzianym przez producenta.
+- id: bcm
+  nazwa: Nadwozie (BCM)
+  czynnosci:
+  - id: odczyt-dtc
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: kasowanie-dtc
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Może usunąć historię i dane towarzyszące; wcześniejszego stanu nie da się przywrócić.
+  - id: dane-biezace
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Stany wyłączników i wejść modułu.
+  - id: test-elementu-wykonawczego
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Test obsługiwanego oświetlenia lub napędu nadwozia zmienia stan elementu.
+- id: klimatyzacja
+  nazwa: Klimatyzacja i ogrzewanie
+  czynnosci:
+  - id: odczyt-dtc
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: kasowanie-dtc
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Może usunąć historię i dane towarzyszące; wcześniejszego stanu nie da się przywrócić.
+  - id: dane-biezace
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Temperatury odczytywane przez sterownik, nastawy oraz położenia klap.
+  - id: test-elementu-wykonawczego
+    dostep: protokol-producenta
+    ryzyko: zapis-odwracalny
+    opis: Krótkie przestawienie klapy w udokumentowanym teście z automatycznym powrotem do sterowania.
+  - id: adaptacja-serwisowa
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Ponowne uczenie krańcowych położeń po naprawie.
+- id: zestaw-wskaznikow
+  nazwa: Zestaw wskaźników
+  czynnosci:
+  - id: odczyt-dtc
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: kasowanie-dtc
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Może usunąć historię i dane towarzyszące; wcześniejszego stanu nie da się przywrócić.
+  - id: dane-biezace
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Napięcie zasilania i stany wejść dostępne w sterowniku.
+  - id: test-elementu-wykonawczego
+    dostep: protokol-producenta
+    ryzyko: zapis-odwracalny
+    opis: Test lampek lub wskaźników z automatycznym powrotem, wykonywany na postoju.
+- id: wspomaganie
+  nazwa: Wspomaganie układu kierowniczego
+  czynnosci:
+  - id: odczyt-dtc
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: kasowanie-dtc
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Może usunąć historię i dane towarzyszące; wcześniejszego stanu nie da się przywrócić.
+  - id: dane-biezace
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Moment na kierownicy, stan wspomagania i inne dane zależne od sterownika.
+  - id: adaptacja-serwisowa
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Kalibracja czujnika lub położenia zgodnie z procedurą producenta.
+- id: tpms
+  nazwa: Monitorowanie ciśnienia w oponach (TPMS)
+  czynnosci:
+  - id: odczyt-dtc
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: dane-biezace
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: W bezpośrednim TPMS ciśnienia, temperatury lub stany czujników zależnie od systemu.
+  - id: adaptacja-serwisowa
+    dostep: protokol-producenta
+    ryzyko: zapis-ryzykowny
+    opis: Rejestracja czujników lub inicjalizacja po zmianie kół, zależnie od typu systemu.
+- id: bms-hv
+  nazwa: Akumulator trakcyjny i układ wysokiego napięcia (EV i hybrydy)
+  czynnosci:
+  - id: odczyt-dtc
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: dane-biezace
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Stan naładowania, temperatury, napięcia raportowane przez BMS i status izolacji, jeśli są dostępne.
+  - id: freeze-frame
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Kontekst zdarzenia zapisany w BMS, jeśli sterownik udostępnia te dane.
+- id: ladowanie-ev
+  nazwa: Ładowarka pokładowa i sterownik ładowania EV
+  czynnosci:
+  - id: odczyt-dtc
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: dane-biezace
+    dostep: protokol-producenta
+    ryzyko: tylko-odczyt
+    opis: Stan sesji, limity i przyczyny przerwania raportowane przez pojazd.
+- id: silnik-ciezarowy
+  nazwa: Sterownik silnika ciężarowego
+  czynnosci:
+  - id: odczyt-dtc
+    dostep: sae-j1939
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: odczyt-dtc
+    dostep: sae-j1708-j1587
+    ryzyko: tylko-odczyt
+    opis: Odczyt kodów i statusów udostępnianych przez sterownik.
+  - id: kasowanie-dtc
+    dostep: sae-j1939
+    ryzyko: zapis-ryzykowny
+    opis: Może usunąć historię i dane towarzyszące; wcześniejszego stanu nie da się przywrócić.
+  - id: dane-biezace
+    dostep: sae-j1939
+    ryzyko: tylko-odczyt
+    opis: Dostępne parametry silnika w danych PGN obsługiwanych przez ECU.
+  - id: dane-biezace
+    dostep: sae-j1708-j1587
+    ryzyko: tylko-odczyt
+    opis: Dane silnika udostępniane przez starszy sterownik J1587.

@@ -1,0 +1,35 @@
+# Karta opisuje wariant modelu i rynek, bez identyfikacji egzemplarza.
+marka: null
+model: null
+generacja: null
+lata:
+  rok-opisywany: null
+rynek: null
+silnik:
+  kod: null
+  pojemnosc-l: null
+  paliwo: null
+  wariant: null
+# Id z katalogu interfejsów i pewność samego złącza.
+zlacze:
+  id: null
+  opis: null
+  pewnosc: null # sprawdzone-na-aucie, wg-zrodel lub do-weryfikacji
+# Każdy element zawiera id z katalogu interfejsów, zastosowanie i pewnosc.
+protokoly: []
+protokol-producenta:
+  nazwa: null
+  opis: null
+  pewnosc: null
+  transport-do-modulow:
+    opis: null
+    pewnosc: null
+# Każdy element zakresu zawiera opis i pewnosc.
+co-da-sie-odczytac-ogolnym-obd: []
+co-wymaga-protokolu-producenta: []
+# Każdy element zawiera kod i jednozdaniowy opis.
+typowe-kody: []
+# Każdy element zawiera id z katalogu adapterów, zastosowanie i pewnosc.
+adaptery-zalecane: []
+# Dodaj pozycje z polami nazwa i url.
+zrodla: []

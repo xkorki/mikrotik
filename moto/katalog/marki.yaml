@@ -1,0 +1,619 @@
+- id: vag
+  nazwa: VAG (VW, Audi, Škoda, SEAT)
+  epoki:
+  - id: przed-obd2
+    lata: Lata 80. i 90., zależnie od rynku
+    zlacze: [vag-2x2]
+    protokoly: [kwp1281]
+    protokol-producenta: VAG KWP1281
+    typowy-adapter: VAG KKL i kabel 2x2
+    uwagi: Wybrane starsze sterowniki; część przyłączy ma także L-line.
+    pewnosc: wg-zrodel
+    zrodlo: https://www.ross-tech.com/vag-com/cars/applications/golfjetta.html
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, kwp1281, iso-14230-kwp2000]
+    protokol-producenta: VAG KWP1281 i KWP2000 w wybranych sterownikach
+    typowy-adapter: VAG KKL do zgodnych modułów; ELM327/STN do ogólnego EOBD
+    uwagi: KWP1281 i KWP2000 występowały w różnych sterownikach tego samego okresu.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: ODIS / kompatybilny interfejs VAG
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+  - id: doip
+    lata: Wybrane platformy od końca lat 2010.
+    zlacze: [sae-j1962]
+    protokoly: [iso-13400-doip, iso-14229-uds]
+    protokol-producenta: Diagnostyka przez ODIS i kompatybilne ECU DoIP
+    typowy-adapter: VAS 6154 i ODIS
+    uwagi: Sprawdź dostępność DoIP dla platformy i modułu.
+    pewnosc: wg-zrodel
+    zrodlo: https://srs20assets.bosch-automotive.com/api/Srs20Assets.service-solutions.com/Media/OEM/Volkswagen/es-MX/Product/VAS%25206154A/Images/D96384E116C8BA11_001.pdf
+- id: bmw-mini
+  nazwa: BMW / MINI
+  epoki:
+  - id: przed-obd2
+    lata: Lata 80. i 90., zależnie od rynku
+    zlacze: [bmw-20-pin]
+    protokoly: []
+    protokol-producenta: BMW ADS w części zastosowań
+    typowy-adapter: Tester BMW i przewód 20-pin
+    uwagi: Dotyczy starszych BMW; zakres narzędzia dobierz do sterownika.
+    pewnosc: wg-zrodel
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa BMW
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: BMW ICOM / ISTA
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: mercedes-benz
+  nazwa: Mercedes-Benz
+  epoki:
+  - id: przed-obd2
+    lata: Lata 80. i 90., zależnie od rynku
+    zlacze: [mercedes-38-pin]
+    protokoly: []
+    protokol-producenta: Diagnostyka firmowa
+    typowy-adapter: Tester Mercedes z kablem 38-pin
+    uwagi: Właściwą linię wybiera się według badanego modułu.
+    pewnosc: wg-zrodel
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa Mercedes-Benz
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: XENTRY Diagnosis i właściwy interfejs
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+  - id: doip
+    lata: Wybrane platformy od lat 2010., szerzej w kolejnych latach
+    zlacze: [sae-j1962]
+    protokoly: [iso-13400-doip, iso-14229-uds]
+    protokol-producenta: UDS przez DoIP
+    typowy-adapter: XENTRY z interfejsem DoIP
+    uwagi: Dostępność DoIP zależy od platformy i zakresu narzędzia.
+    pewnosc: wg-zrodel
+    zrodlo: https://b2bconnect.mercedes-benz.com/ie/help/faq/software/xentry-pass-thru-eu
+- id: psa
+  nazwa: PSA (Peugeot, Citroën)
+  epoki:
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa PSA
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: DiagBox i zgodny interfejs
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: renault-dacia
+  nazwa: Renault / Dacia
+  epoki:
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa Renault
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: Renault CLIP i zgodny interfejs
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: fiat-alfa-lancia
+  nazwa: Fiat / Alfa Romeo / Lancia
+  epoki:
+  - id: przed-obd2
+    lata: Lata 80. i 90., zależnie od rynku
+    zlacze: [fiat-3-pin]
+    protokoly: []
+    protokol-producenta: Diagnostyka firmowa
+    typowy-adapter: KKL i przewód Fiat 3-pin
+    uwagi: Zasilanie i pinout potwierdź dla danego sterownika.
+    pewnosc: wg-zrodel
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa grupy Fiat
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: Tester firmowy dopasowany do platformy
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: ford-europa
+  nazwa: Ford (Europa)
+  epoki:
+  - id: przed-obd2
+    lata: Lata 80. i 90., zależnie od rynku
+    zlacze: [ford-eec-iv]
+    protokoly: []
+    protokol-producenta: Autotest EEC-IV
+    typowy-adapter: Czytnik EEC-IV dobrany do rynku
+    uwagi: Dotyczy starszych wariantów EEC-IV.
+    pewnosc: wg-zrodel
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa Ford
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: Ford IDS lub narzędzie właściwe dla platformy
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: opel-vauxhall-gm
+  nazwa: Opel / Vauxhall / GM
+  epoki:
+  - id: przed-obd2
+    lata: Lata 80. i 90., zależnie od rynku
+    zlacze: [gm-aldl]
+    protokoly: []
+    protokol-producenta: ALDL
+    typowy-adapter: Interfejs ALDL
+    uwagi: Wpis dotyczy starszych GM stosujących ALDL, przede wszystkim w Ameryce Północnej.
+    pewnosc: wg-zrodel
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: Tech 2 lub tester właściwy dla platformy
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: nissan-infiniti
+  nazwa: Nissan / Infiniti
+  epoki:
+  - id: przed-obd2
+    lata: Lata 80. i 90., zależnie od rynku
+    zlacze: [nissan-consult-14-pin]
+    protokoly: []
+    protokol-producenta: Nissan CONSULT
+    typowy-adapter: Interfejs CONSULT 14-pin
+    uwagi: Zastosowanie zależne od rynku i sterownika.
+    pewnosc: wg-zrodel
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-9141-2]
+    protokol-producenta: Diagnostyka obsługiwana przez Nissan CONSULT-II
+    typowy-adapter: CONSULT-II lub ELM327/STN do ogólnego EOBD
+    uwagi: ISO 9141 jest udokumentowany m.in. dla Micry K12 CR z EOBD; tor do poszczególnych modułów CONSULT-II
+      zależy od pojazdu.
+    pewnosc: wg-zrodel
+    zrodlo: https://pdfcoffee.com/engine-control-system-2003-micra-k12-5-pdf-free.html
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: Nissan CONSULT odpowiedniej generacji
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: toyota-lexus
+  nazwa: Toyota / Lexus
+  epoki:
+  - id: przed-obd2
+    lata: Lata 80. i 90., zależnie od rynku
+    zlacze: [toyota-dlc1]
+    protokoly: []
+    protokol-producenta: Diagnostyka firmowa
+    typowy-adapter: Tester Toyota i odpowiedni przewód DLC1
+    uwagi: Wpis dotyczy starszych platform z DLC1.
+    pewnosc: wg-zrodel
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa Toyota
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: Toyota Techstream i zgodny interfejs
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: honda
+  nazwa: Honda
+  epoki:
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa Honda
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: Honda HDS i zgodny interfejs
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: mazda
+  nazwa: Mazda
+  epoki:
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa Mazda
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: Mazda IDS lub tester właściwy dla platformy
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: hyundai-kia
+  nazwa: Hyundai / Kia
+  epoki:
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa Hyundai / Kia
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: GDS lub tester właściwy dla platformy
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: mitsubishi
+  nazwa: Mitsubishi
+  epoki:
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa Mitsubishi
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: MUT-III i zgodny interfejs
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: subaru
+  nazwa: Subaru
+  epoki:
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Subaru Select Monitor
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: Subaru Select Monitor i zgodny interfejs
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: suzuki
+  nazwa: Suzuki
+  epoki:
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa Suzuki
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: Suzuki SDT i zgodny interfejs
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: volvo
+  nazwa: Volvo (samochody osobowe)
+  epoki:
+  - id: wczesne-obd2-eobd
+    lata: Koniec lat 90. do połowy lat 2000. (epoka K-line i innych torów sprzed CAN)
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd]
+    protokol-producenta: Diagnostyka firmowa Volvo
+    typowy-adapter: Interfejs OBD-II zgodny z magistralą lub tester firmowy
+    uwagi: Przy pojazdach EOBD tor i dostępne moduły zależą od modelu oraz rynku; brak przypisanego toru oznacza,
+      że katalog podaje samą warstwę aplikacji.
+    pewnosc: wg-zrodel
+  - id: przejscie-na-can
+    lata: Około 2004–2008; zależnie od rynku i platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4]
+    protokol-producenta: Diagnostyka firmowa zależna od platformy
+    typowy-adapter: ELM327/STN z CAN dla wariantu OBD na CAN
+    uwagi: Okres orientacyjny; ISO 15765-4 wskazuje profil OBD dopiero po potwierdzeniu CAN w konkretnym pojeździe.
+    pewnosc: wg-zrodel
+  - id: nowsze-platformy
+    lata: Od lat 2010., zależnie od platformy
+    zlacze: [sae-j1962]
+    protokoly: [obd2-eobd, iso-15765-4, iso-14229-uds]
+    protokol-producenta: UDS lub inne usługi zależne od sterownika
+    typowy-adapter: VIDA i interfejs właściwy dla platformy
+    uwagi: UDS oznacza spotykany wariant diagnostyki producenta; protokół i adresowanie należy dobrać do modułu.
+    pewnosc: wg-zrodel
+- id: ciezarowe
+  nazwa: Pojazdy ciężarowe
+  epoki:
+  - id: j1708-j1587
+    lata: Lata 90. i 2000.; zależnie od floty
+    zlacze: []
+    protokoly: [sae-j1708-j1587]
+    protokol-producenta: SAE J1587 i rozszerzenia producenta
+    typowy-adapter: Dedykowany interfejs J1708/J1587
+    uwagi: W starszym sprzęcie często złącze ciężarowe 6-pin; potwierdź wariant i pinout.
+    pewnosc: wg-zrodel
+  - id: j1939
+    lata: Od lat 90., powszechnie w nowszych pojazdach ciężarowych
+    zlacze: [sae-j1939-13]
+    protokoly: [sae-j1939]
+    protokol-producenta: SAE J1939 i rozszerzenia producenta
+    typowy-adapter: SocketCAN i przewód Deutsch odpowiedniego typu
+    uwagi: Często stosowane jest złącze 9-pin według SAE J1939/13.
+    pewnosc: wg-zrodel
+    zrodlo: https://saemobilus.sae.org/standards/j193913_201110-off-board-diagnostic-connector
+- id: motocykle
+  nazwa: Motocykle
+  epoki:
+  - id: zlacza-firmowe
+    lata: Przed epoką Euro 5 oraz w wybranych późniejszych zastosowaniach
+    zlacze: [moto-zlacza-producentow]
+    protokoly: []
+    protokol-producenta: Protokół zależny od producenta i modelu
+    typowy-adapter: Złącze producenta i dedykowany tester
+    uwagi: Dobierz pinout i przewód do modelu oraz konkretnego modułu.
+    pewnosc: wg-zrodel
+  - id: euro-5
+    lata: Okres Euro 5 w UE, od około 2020 r. zależnie od kategorii
+    zlacze: [moto-iso-19689]
+    protokoly: []
+    protokol-producenta: Ogólne OBD w wymaganym zakresie, pozostałe funkcje zależne od producenta
+    typowy-adapter: Kabel dobrany do przyłącza i interfejs zgodny z magistralą
+    uwagi: ISO 19689 opisuje złącze; sprawdź kategorię, etap OBD i protokół pojazdu.
+    pewnosc: wg-zrodel
+    zrodlo: https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX%3A32013R0168
+- id: elektryczne
+  nazwa: Pojazdy elektryczne i hybrydowe
+  epoki:
+  - id: can-uds
+    lata: Od lat 2010. na wybranych platformach
+    zlacze: [sae-j1962]
+    protokoly: [iso-15765-2, iso-14229-uds]
+    protokol-producenta: Dane i usługi zależne od producenta
+    typowy-adapter: Tester producenta lub zgodny interfejs CAN
+    uwagi: BMS, falownik i ładowarka mają osobne zakresy danych; ogólne OBD nie gwarantuje ich dostępności.
+    pewnosc: wg-zrodel
+  - id: doip
+    lata: Wybrane nowsze platformy
+    zlacze: [sae-j1962]
+    protokoly: [iso-13400-doip, iso-14229-uds]
+    protokol-producenta: Dane i usługi zależne od producenta
+    typowy-adapter: Tester producenta i zgodny interfejs DoIP
+    uwagi: Obsługę DoIP i sposób połączenia potwierdź dla danej platformy.
+    pewnosc: wg-zrodel
+    zrodlo: https://b2bconnect.mercedes-benz.com/ie/help/faq/software/xentry-pass-thru-eu

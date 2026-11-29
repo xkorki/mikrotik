@@ -1,0 +1,81 @@
+marka: Nissan
+model: Micra
+generacja: K12
+lata:
+  rok-opisywany: 2003
+rynek: Europa
+silnik:
+  kod: CR14DE
+  pojemnosc-l: 1.4
+  paliwo: benzyna
+  wariant: CR z EOBD
+zlacze:
+  id: sae-j1962
+  opis: Złącze diagnostyczne 16-stykowe.
+  pewnosc: wg-zrodel
+protokoly:
+  - id: obd2-eobd
+    zastosowanie: Ogólna diagnostyka silnika w odmianie CR z EOBD.
+    pewnosc: wg-zrodel
+  - id: iso-9141-2
+    zastosowanie: Tor K-line dla testera ogólnego. Instrukcja serwisowa nazywa go ISO 9141.
+    pewnosc: wg-zrodel
+protokol-producenta:
+  nazwa: Nissan CONSULT-II
+  opis: Tester i funkcje diagnostyczne producenta. Sposób komunikacji zależy od sterownika.
+  pewnosc: wg-zrodel
+  transport-do-modulow:
+    opis: Instrukcja GI opisuje linie DDL1 i DDL2, a instrukcja BCM osobny konwerter dla wybranych modułów CAN. Dokładne mapowanie toru i adresowania wymaga potwierdzenia dla danego modułu.
+    pewnosc: do-weryfikacji
+co-da-sie-odczytac-ogolnym-obd:
+  - opis: Kody usterek silnika związane z emisjami, dane zamrożone i statusy gotowości monitorów.
+    pewnosc: wg-zrodel
+  - opis: Dane bieżące obsługiwane przez ECM, w tym obroty i temperatura płynu chłodzącego.
+    pewnosc: wg-zrodel
+co-wymaga-protokolu-producenta:
+  - opis: Dodatkowe parametry, np. dane sterowania fazą zaworów dolotowych, oraz testy aktywne ECM.
+    pewnosc: wg-zrodel
+  - opis: Diagnostyka modułów poza ogólnym EOBD, np. BCM, ABS i SRS, zależnie od wyposażenia.
+    pewnosc: wg-zrodel
+typowe-kody:
+  - kod: P0011
+    opis: Sterownik wykrył odchylenie w działaniu regulacji faz rozrządu zaworów dolotowych.
+  - kod: P0300
+    opis: Sterownik wykrył losowe lub wielocylindrowe wypadanie zapłonów.
+  - kod: P0301
+    opis: Sterownik wykrył wypadanie zapłonów w cylindrze 1.
+  - kod: P0302
+    opis: Sterownik wykrył wypadanie zapłonów w cylindrze 2.
+  - kod: P0303
+    opis: Sterownik wykrył wypadanie zapłonów w cylindrze 3.
+  - kod: P0304
+    opis: Sterownik wykrył wypadanie zapłonów w cylindrze 4.
+  - kod: P0335
+    opis: Sterownik wykrył problem z sygnałem obwodu czujnika położenia wału korbowego.
+  - kod: P0340
+    opis: Sterownik wykrył problem z sygnałem obwodu czujnika położenia wałka rozrządu.
+  - kod: P0171
+    opis: Układ regulacji mieszanki wykrył zbyt ubogą mieszankę w banku 1.
+  - kod: P0172
+    opis: Układ regulacji mieszanki wykrył zbyt bogatą mieszankę w banku 1.
+  - kod: P0420
+    opis: Monitor wykrył sprawność katalizatora poniżej progu w banku 1.
+adaptery-zalecane:
+  - id: elm327-usb
+    zastosowanie: Ogólne EOBD; sprawdź fizyczną obsługę ISO 9141-2.
+    pewnosc: wg-zrodel
+  - id: stn1110-usb
+    zastosowanie: Ogólne EOBD po ISO 9141-2, jeżeli urządzenie ma odpowiedni transceiver.
+    pewnosc: wg-zrodel
+  - id: nissan-consult-ii
+    zastosowanie: Diagnostyka producenta; dobierz konwerter zgodnie z instrukcją modułu.
+    pewnosc: wg-zrodel
+zrodla:
+  - nazwa: Nissan Micra K12, instrukcja serwisowa, rozdział EC (CR z EOBD), w tym EC-101 i EC-112
+    url: https://pdfcoffee.com/engine-control-system-2003-micra-k12-5-pdf-free.html
+  - nazwa: Nissan Micra K12, instrukcja serwisowa, rozdział BCS (BCM)
+    url: https://manualzz.com/doc/65249292/nissan-micra-2003-workshop-manual
+  - nazwa: Nissan Micra K12, instrukcja serwisowa, rozdział GI (GI-36)
+    url: https://manualzz.com/doc/65249267/nissan-micra-2003-workshop-manual
+  - nazwa: Nissan TechInfo (tester CONSULT-II)
+    url: https://www.nissan-techinfo.com/

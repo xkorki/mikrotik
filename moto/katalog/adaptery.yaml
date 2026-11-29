@@ -1,0 +1,147 @@
+- id: elm327-usb
+  nazwa: ELM327 USB
+  uklad: Elm Electronics ELM327 i most USB–UART
+  interfejsy: [sae-j1962, obd2-eobd, iso-9141-2, iso-14230-kwp2000, sae-j1850-pwm, sae-j1850-vpw, iso-15765-4]
+  sterownik-linux: 'Zależnie od mostu: ftdi_sio, cp210x, ch341 lub cdc_acm'
+  urzadzenie-linux: /dev/ttyUSB* lub /dev/ttyACM*
+  tryb-zdalny: adapter-inteligentny
+  tryb-zdalny-uzasadnienie: Interpreter lokalnie obsługuje inicjalizację i ramki, a serwer wymienia pełne polecenia
+    przez TCP.
+  uwagi: Odczyt napisu ELM327 v2.1 nie uwierzytelnia układu ani nie potwierdza obsługi wszystkich protokołów; podróbki
+    mogą pomijać komendy i transceivery.
+  zrodlo: https://www.elmelectronics.com/wp-content/uploads/2017/01/ELM327DS.pdf
+- id: stn1110-usb
+  nazwa: STN1110 USB
+  uklad: OBD Solutions STN1110 i most USB–UART
+  interfejsy: [sae-j1962, obd2-eobd, iso-9141-2, iso-14230-kwp2000, sae-j1850-pwm, sae-j1850-vpw, iso-15765-4]
+  sterownik-linux: Zależnie od mostu USB–UART
+  urzadzenie-linux: /dev/ttyUSB* lub /dev/ttyACM*
+  tryb-zdalny: adapter-inteligentny
+  tryb-zdalny-uzasadnienie: Interpreter obsługuje czasy magistrali na miejscu i udostępnia kompletne odpowiedzi
+    na polecenia tekstowe.
+  uwagi: Obsługa wymienionych magistral wymaga odpowiednich transceiverów i okablowania.
+  zrodlo: https://www.obdsol.com/downloads/STN1110_Press_Release.pdf
+- id: stn2120-usb
+  nazwa: STN2120 USB
+  uklad: OBD Solutions STN2120 i most USB–UART
+  interfejsy: [sae-j1962, obd2-eobd, iso-9141-2, iso-14230-kwp2000, sae-j1850-pwm, sae-j1850-vpw, iso-15765-4, sae-j1939]
+  sterownik-linux: Zależnie od mostu USB–UART
+  urzadzenie-linux: /dev/ttyUSB* lub /dev/ttyACM*
+  tryb-zdalny: adapter-inteligentny
+  tryb-zdalny-uzasadnienie: Interpreter lokalnie koduje ramki i pilnuje czasów przed przekazaniem danych przez port
+    szeregowy.
+  uwagi: Dla J1939 dobierz sprzęt o dopuszczalnym napięciu instalacji oraz właściwy kabel.
+  zrodlo: https://www.obdsol.com/wp-content/uploads/stn2120-ds.pdf
+- id: kkl-ft232
+  nazwa: Kabel KKL USB FTDI
+  uklad: FTDI FT232 z transceiverem K-line
+  interfejsy: [sae-j1962, iso-9141-2, iso-14230-kwp2000, kwp1281]
+  sterownik-linux: ftdi_sio
+  urzadzenie-linux: /dev/ttyUSB*
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Brama musi lokalnie obsłużyć inicjalizację, potwierdzenia i terminy wymiany, ponieważ
+    kabel przekazuje głównie sygnał szeregowy.
+  uwagi: Most USB–UART sam nie jest transceiverem samochodowym; sprawdź fizyczną obsługę K-line, L-line i opóźnienie
+    USB.
+- id: kkl-ch340
+  nazwa: Kabel KKL USB CH340
+  uklad: CH340 z transceiverem K-line
+  interfejsy: [sae-j1962, iso-9141-2, iso-14230-kwp2000, kwp1281]
+  sterownik-linux: ch341
+  urzadzenie-linux: /dev/ttyUSB*
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Brama musi lokalnie obsłużyć inicjalizację, potwierdzenia i terminy wymiany, ponieważ
+    kabel przekazuje głównie sygnał szeregowy.
+  uwagi: Most USB–UART sam nie jest transceiverem samochodowym; sprawdź fizyczną obsługę K-line, L-line i opóźnienie
+    USB.
+- id: vag-kkl
+  nazwa: VAG KKL
+  uklad: Most USB–UART z transceiverem K-line
+  interfejsy: [sae-j1962, iso-9141-2, iso-14230-kwp2000, kwp1281, vag-2x2]
+  sterownik-linux: ftdi_sio lub ch341, zależnie od mostu
+  urzadzenie-linux: /dev/ttyUSB*
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Brama musi lokalnie obsłużyć inicjalizację, potwierdzenia i terminy wymiany, ponieważ
+    kabel przekazuje głównie sygnał szeregowy.
+  uwagi: Dla starszego złącza użyj zgodnej przejściówki 2x2; sprawdź obsadę linii przed inicjalizacją.
+- id: j2534-pass-thru
+  nazwa: Interfejs SAE J2534 pass-thru
+  uklad: Sprzęt i API pass-thru zależne od producenta
+  interfejsy: [sae-j1962, iso-9141-2, iso-14230-kwp2000, sae-j1850-pwm, sae-j1850-vpw, iso-15765-4, iso-15765-2]
+  sterownik-linux: SDK producenta; dostępność wersji linuksowej zależy od modelu
+  urzadzenie-linux: Element USB lub sieciowy identyfikowany przez SDK
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Oprogramowanie bramy wywołuje lokalne API producenta, przez które sprzęt obsługuje czasy
+    obsługiwanych protokołów.
+  uwagi: J2534 to API, a dostępne funkcje i obsługę Linuksa trzeba sprawdzić dla konkretnego urządzenia.
+  zrodlo: https://saemobilus.sae.org/standards/j2534-1_5_00-recommended-practice-pass-thru-vehicle-programming
+- id: canable-gs-usb
+  nazwa: CANable z candleLight / zgodne gs_usb
+  uklad: Kontroler USB–CAN i transceiver CAN
+  interfejsy: [iso-15765-4, iso-15765-2, iso-14229-uds, sae-j1939]
+  sterownik-linux: gs_usb
+  urzadzenie-linux: can0 (lub kolejny interfejs CAN)
+  tryb-zdalny: can-surowy
+  tryb-zdalny-uzasadnienie: Brama ma dostęp do surowych ramek, więc ISO-TP albo transport J1939 może działać lokalnie.
+  uwagi: Firmware slcan wystawia port szeregowy; do rutynowej pracy z SocketCAN użyj zgodnego firmware gs_usb i
+    sprawdź terminację.
+  zrodlo: https://canable.io/getting-started.html
+- id: peak-pcan-usb
+  nazwa: PEAK PCAN-USB
+  uklad: Kontroler USB–CAN PEAK
+  interfejsy: [iso-15765-4, iso-15765-2, iso-14229-uds, sae-j1939]
+  sterownik-linux: peak_usb (SocketCAN)
+  urzadzenie-linux: can0 (lub kolejny interfejs CAN)
+  tryb-zdalny: can-surowy
+  tryb-zdalny-uzasadnienie: Lokalne gniazda SocketCAN obsługują ramki i transport czasowy bez przesyłania każdej
+    ramki do serwera.
+  uwagi: Dobierz wariant sprzętu do magistrali i ustawienia terminacji pojazdu.
+  zrodlo: https://www.peak-system.com/produktcd/Pdf/English/PCAN-USB_UserMan_eng.pdf
+- id: nissan-consult-ii
+  nazwa: Tester Nissan CONSULT-II z odpowiednim konwerterem
+  uklad: Firmowy tester i konwerter
+  interfejsy: [sae-j1962]
+  sterownik-linux: Dedykowany tester; brak założenia o systemowym sterowniku Linuksa
+  urzadzenie-linux: Osobny tester
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Tester i przewód utrzymują sesję u pojazdu, a zdalny dostęp wymaga osobnej integracji.
+  uwagi: Sprawdź wymaganie CONSULT-II CONVERTER w instrukcji konkretnego modułu.
+  zrodlo: https://www.nissan-techinfo.com/
+- id: nissan-consult-14-pin
+  nazwa: Interfejs Nissan CONSULT 14-pin
+  uklad: Konwerter sygnałów do CONSULT pierwszej generacji
+  interfejsy: [nissan-consult-14-pin]
+  sterownik-linux: Zależnie od mostu lub API producenta
+  urzadzenie-linux: /dev/ttyUSB* w wariancie USB–UART
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Brama prowadzi lokalną sesję starszego CONSULT i przekazuje kompletne wyniki.
+  uwagi: Dobierz aktywny interfejs do sygnałów ECU; pasywna zmiana wtyczki nie zapewnia zgodności.
+- id: kable-producentow
+  nazwa: Kable serwisowe do firmowych złączy
+  uklad: Okablowanie dopasowane do pojazdu
+  interfejsy: [vag-2x2, bmw-20-pin, mercedes-38-pin, gm-aldl, ford-eec-iv, toyota-dlc1, fiat-3-pin, moto-iso-19689, moto-zlacza-producentow]
+  sterownik-linux: Pasywny kabel nie wymaga sterownika
+  urzadzenie-linux: Widoczny jest podłączony aktywny interfejs
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Przy dawnych protokołach szeregowych inicjalizację i czasy obsługuje aktywny interfejs
+    lub brama u pojazdu.
+  uwagi: Sprawdź wyprowadzenia i zasilanie; dopasowanie mechaniczne nie zamienia sygnału ani protokołu.
+- id: ethernet-doip
+  nazwa: Interfejs lub kabel Ethernet do DoIP
+  uklad: Karta Ethernet i przyłącze zgodne z pojazdem
+  interfejsy: [iso-13400-doip, iso-14229-uds]
+  sterownik-linux: Sterownik systemowy karty Ethernet
+  urzadzenie-linux: eth0 lub inna nazwa interfejsu sieciowego
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Lokalny klient w bramie obsługuje wykrywanie, aktywację routingu i sesję DoIP.
+  uwagi: Kabel i ewentualny sygnał aktywacji zależą od przyłącza pojazdu.
+  zrodlo: https://www.iso.org/standard/13400-2
+- id: interfejs-j1708
+  nazwa: Dedykowany interfejs J1708
+  uklad: Transceiver różnicowy i obsługa J1708
+  interfejsy: [sae-j1708-j1587]
+  sterownik-linux: Zależnie od modelu, wyspecjalizowane API lub USB–UART
+  urzadzenie-linux: /dev/ttyUSB* albo urządzenie dostępne przez SDK
+  tryb-zdalny: czasy-krytyczne
+  tryb-zdalny-uzasadnienie: Interfejs lub brama musi obsługiwać lokalnie reguły dostępu do magistrali J1708.
+  uwagi: Dobierz kabel do złącza i zakresu zasilania instalacji ciężarowej.
